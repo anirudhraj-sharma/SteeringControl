@@ -228,7 +228,7 @@ These are untested, and reports are welcome:
 ## Contributing
 
 Open an issue or a pull request in
-[DEZ-byte/SteeringControl](https://github.com/DEZ-byte/SteeringControl/issues) with:
+[anirudhraj-sharma/SteeringControl](https://github.com/anirudhraj-sharma/SteeringControl/issues) with:
 
 - build photos and what worked or did not,
 - cardboard cut sheets or laser-cut files (SVG or DXF), or 3D-printable STL parts, in

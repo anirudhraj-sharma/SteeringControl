@@ -41,7 +41,7 @@ Copy-Item "$HOME\SteeringControl\docs\sim-presets\assetto-corsa\OpenSteer_Xbox36
 Or download it straight into the folder:
 
 ```powershell
-Invoke-WebRequest 'https://raw.githubusercontent.com/DEZ-byte/SteeringControl/main/docs/sim-presets/assetto-corsa/OpenSteer_Xbox360.ini' -UseBasicParsing -OutFile (Join-Path $presets 'OpenSteer_Xbox360.ini')
+Invoke-WebRequest 'https://raw.githubusercontent.com/anirudhraj-sharma/SteeringControl/main/docs/sim-presets/assetto-corsa/OpenSteer_Xbox360.ini' -UseBasicParsing -OutFile (Join-Path $presets 'OpenSteer_Xbox360.ini')
 ```
 
 Use `presets`, not `savedsets`. Both folders exist, but only `presets` feeds the

@@ -8,7 +8,7 @@ played as haptics.
 **Status:** the core library and the app build and pass their tests in CI on a macOS
 runner (`swift test`, and `xcodebuild test` on an iOS simulator). CI also builds the
 app for a real iPhone as `OpenSteer-unsigned.ipa`. The
-[latest release](https://github.com/DEZ-byte/SteeringControl/releases/latest) has it
+[latest release](https://github.com/anirudhraj-sharma/SteeringControl/releases/latest) has it
 as a download, and you can sideload it from Windows without a Mac (see
 [Installing on an iPhone Without a Mac](#installing-on-an-iphone-without-a-mac-sideloading-ipa-on-windows)).
 The app has been verified end-to-end on a physical iPhone (iOS 27.0.1), driving
@@ -129,17 +129,17 @@ account.
 **Status:** CI builds the `.ipa` and checks that it contains an arm64 iPhone
 executable. I sideloaded it with iloader and a free Apple ID onto an iPhone running
 iOS 27.0.1, from Windows 11, and drove Assetto Corsa with it. Reports from other iPhone models and iOS versions
-are welcome in [GitHub Issues](https://github.com/DEZ-byte/SteeringControl/issues).
+are welcome in [GitHub Issues](https://github.com/anirudhraj-sharma/SteeringControl/issues).
 
 ### 1. Download the `.ipa`
 
-1. Open the [latest release](https://github.com/DEZ-byte/SteeringControl/releases/latest).
+1. Open the [latest release](https://github.com/anirudhraj-sharma/SteeringControl/releases/latest).
    You do not need to sign in to GitHub.
 2. Under **Assets**, download **`OpenSteer-unsigned.ipa`**. It downloads as the
    `.ipa` itself, not as a zip.
 
 The direct link is
-[`OpenSteer-unsigned.ipa`](https://github.com/DEZ-byte/SteeringControl/releases/latest/download/OpenSteer-unsigned.ipa).
+[`OpenSteer-unsigned.ipa`](https://github.com/anirudhraj-sharma/SteeringControl/releases/latest/download/OpenSteer-unsigned.ipa).
 
 The file on the release comes from a CI run on `main` that passed every job. It is
 the `OpenSteer` app in the Release configuration, built for a real iPhone (`arm64`)
@@ -286,7 +286,7 @@ EU, Japan and Brazil. It installs only notarized apps, so it cannot install this
 
    That is the path of your own `dotnet publish`. With the prebuilt
    `OpenSteer-Server-win-x64.zip` from the
-   [latest release](https://github.com/DEZ-byte/SteeringControl/releases/latest), run
+   [latest release](https://github.com/anirudhraj-sharma/SteeringControl/releases/latest), run
    `.\OpenSteer.Server.exe` from the unzipped folder instead.
 
 2. Allow UDP port 9999 inbound on the PC, on the Private profile only and from the
