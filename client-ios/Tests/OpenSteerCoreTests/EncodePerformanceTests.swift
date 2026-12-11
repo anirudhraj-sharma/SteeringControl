@@ -83,24 +83,29 @@ final class EncodePerformanceTests: XCTestCase {
                                  "10 000 encodes took \(best) ms, budget is 20 ms")
     }
 
-    /// A guard rail rather than a benchmark: if one encode ever takes a
+    /// A guard rail rather than a benchmark: if encodes regularly take a
     /// millisecond, something has started allocating or locking on the hot path.
-    func testSingleEncodeIsNowhereNearAMillisecond() {
+    /// It checks the 99th percentile, not the single worst encode, because a
+    /// shared CI runner can pause the test for a moment. The batch test above
+    /// still checks sustained throughput.
+    func testSingleEncodeP99IsBelowAMillisecond() {
         var slot = [UInt8](repeating: 0, count: UplinkCodec.size)
         let state = UplinkState(sequence: 1, steer: -12345, throttle: 65535,
                                 brake: 1, clutch: 2, buttons: 7,
                                 timestampNs: 123_456_789)
 
-        var worst: Double = 0
+        var durations = [UInt64](repeating: 0, count: 2_000)
         slot.withUnsafeMutableBytes { raw in
-            for _ in 0..<2000 {
+            for index in durations.indices {
                 let start = DispatchTime.now().uptimeNanoseconds
                 UplinkCodec.encode(state, into: raw)
-                let elapsed = Double(DispatchTime.now().uptimeNanoseconds - start)
-                worst = max(worst, elapsed)
+                durations[index] = DispatchTime.now().uptimeNanoseconds - start
             }
         }
 
-        XCTAssertLessThan(worst, 1_000_000, "worst single encode was \(worst) ns")
+        durations.sort()
+        let p99Rank = durations.count - durations.count / 100
+        let p99 = durations[p99Rank - 1]
+        XCTAssertLessThan(p99, 1_000_000, "p99 single encode was \(p99) ns")
     }
 }
